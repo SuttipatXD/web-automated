@@ -8,7 +8,7 @@ on:
 jobs:
   test-register:
     name: Run Register Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
@@ -54,7 +54,7 @@ jobs:
 
   test-bind-account:
     name: Run Bind Account Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
 
     steps:
@@ -100,7 +100,7 @@ jobs:
 
   report:
     name: Generate Dashboard & Summary
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [test-register, test-bind-account]
     if: always()
     timeout-minutes: 10

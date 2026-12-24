@@ -11,7 +11,8 @@ import { PinPage } from "../pages/pin.page";
 import { ResultPage } from "../pages/result.page";
 import rawData from "../utils/data.json";
 
-const { personalInfo, addressData, files } = rawData.userD;
+const { addressData, files } = rawData.userD;
+const personalInfo = { ...rawData.userD.personalInfo, lastName: "ณ กรุงเทพ" };
 const { otp: otpCode, pin: pinCode } = rawData.common;
 
 async function setupRegisterFull(

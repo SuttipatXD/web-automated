@@ -12,7 +12,7 @@ import { ResultPage } from "../pages/result.page";
 import rawData from "../utils/data.json";
 
 const { addressData, files } = rawData.userRegister;
-const personalInfo = { ...rawData.userRegister.personalInfo, lastName: "ณ กรุงเทพ" };
+const personalInfo = { ...rawData.userRegister.personalInfo };
 const { otp: otpCode, pin: pinCode } = rawData.common;
 
 async function setupRegisterFull(
@@ -36,7 +36,7 @@ async function setupRegisterFull(
 
 test("@user userRegister Register → waiting status", async ({ page, user }) => {
   const { otp, consent, kycPhoto, personalInfoPage, address, pin, result } =
-  await setupRegisterFull(page, user);
+    await setupRegisterFull(page, user);
 
   await otp.processRegisterOtp(otpCode);
   await consent.processConsent();

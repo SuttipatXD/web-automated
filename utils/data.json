@@ -6,16 +6,19 @@
   "bindAccount": {
     "baac": {
       "success": {
-        "accountNo": "",
-        "message": ""
+        "accountNo": "111111111111"
       },
       "nameMismatch": {
-        "accountNo": "",
+        "accountNo": "222222222222",
         "message": "ชื่อผู้ถือบัญชีไม่ตรงกับข้อมูลสมาชิก"
       },
-      "fail": {
-        "accountNo": "000000000000",
+      "notFound": {
+        "accountNo": "333333333333",
         "message": "ไม่พบบัญชีนี้ กรุณาตรวจสอบและทำรายการใหม่อีกครั้ง"
+      },
+      "systemError": {
+        "accountNo": "444444444444",
+        "message": "เกิดข้อผิดพลาดในการตรวจสอบบัญชี"
       }
     }
   },

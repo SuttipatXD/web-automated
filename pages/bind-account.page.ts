@@ -86,7 +86,9 @@ export class BindAccountPage {
     await expect(this.retryButton).toBeVisible();
   }
 
-  async verifyBindSuccess(message: string) {
-    await expect(this.page.getByText(message)).toBeVisible();
+  async verifyBindSuccess() {
+    // ผูกสำเร็จจะไม่มีข้อความแจ้ง แต่กลับไปหน้าเลือกธนาคาร
+    await expect(this.page).toHaveURL(/\/bind-account\?memberType=rpst/);
+    await expect(this.bindAccountHeader).toBeVisible();
   }
 }

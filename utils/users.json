@@ -4,6 +4,7 @@
   "userKycWaiting": { "phone": "0902626745", "idcard": "3915767453311" },
   "userRegister": { "phone": "random", "idcard": "random" },
   "userKycVerify": { "phone": "0886454343", "idcard": "6095763166441" },
-  "userBindSuccess": { "phone": "0607733276", "idcard": "1559716142939"},
-  "userBindFail": { "phone": "0991396989", "idcard": "1132839532333"}
+  "userBindSuccess": { "phone": "0607733276", "idcard": "1559716142939" },
+  "userBindFail": { "phone": "0991396989", "idcard": "1132839532333" },
+  "userBindMenu": { "phone": "0609638568", "idcard": "1866487309851" }
 }

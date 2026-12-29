@@ -3,7 +3,19 @@
     "otp": "123456",
     "pin": "131313"
   },
-  "userD": {
+  "bindAccount": {
+    "baac": {
+      "success": {
+        "accountNo": "",
+        "message": ""
+      },
+      "fail": {
+        "accountNo": "000000000000",
+        "message": "ไม่พบบัญชีนี้ กรุณาตรวจสอบและทำรายการใหม่อีกครั้ง"
+      }
+    }
+  },
+  "userRegister": {
     "personalInfo": {
       "laserCode": "AA2-2222222-22",
       "title": "นาย",

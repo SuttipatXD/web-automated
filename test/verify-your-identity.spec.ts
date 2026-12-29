@@ -12,7 +12,7 @@ import { PinPage } from "../pages/pin.page";
 import { ResultPage } from "../pages/result.page";
 import rawData from "../utils/data.json";
 
-const { personalInfo, addressData, files } = rawData.userD;
+const { personalInfo, addressData, files } = rawData.userRegister;
 const { otp: otpCode } = rawData.common;
 
 async function setupKYC(page: Page, user: { phone: string; idcard: string }) {
@@ -32,26 +32,26 @@ async function setupKYC(page: Page, user: { phone: string; idcard: string }) {
   };
 }
 
-test("@user userA KYC → success status", async ({ page, user }) => {
+test("@user userKycSuccess KYC → success status", async ({ page, user }) => {
   const { otp, result } = await setupKYC(page, user);
   await otp.processKYCOtp(otpCode);
   await result.resultSuccessStatus();
   await expect(page).toHaveURL(process.env.BASE_URL!);
 });
 
-test("@user userB KYC → user not found", async ({ page, user }) => {
+test("@user userNotFound KYC → user not found", async ({ page, user }) => {
   const { result } = await setupKYC(page, user);
   await result.resultNotFoundStatus();
 });
 
-test("@user userC KYC → waiting status", async ({ page, user }) => {
+test("@user userKycWaiting KYC → waiting status", async ({ page, user }) => {
   const { otp, result } = await setupKYC(page, user);
   await otp.processKYCOtp(otpCode);
   await result.resultWaitingStatus();
   await expect(page).toHaveURL(process.env.BASE_URL!);
 });
 
-test("@user userE KYC → verify success status", async ({ page, user }) => {
+test("@user userKycVerify KYC → verify success status", async ({ page, user }) => {
   const { otp, consent, verifyIdentity, kycPhoto, personalInfoPage, address, result } =
     await setupKYC(page, user);
 

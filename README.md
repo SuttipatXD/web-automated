@@ -23,8 +23,8 @@ web-automated/
 │   ├── pin.page.ts           # หน้าตั้ง PIN และยืนยัน PIN
 │   └── result.page.ts        # หน้าผลลัพธ์ — Success / Waiting / Not Found
 ├── test/
-│   ├── verify-your-identity.spec.ts  # Test: KYC ทุก flow (userA, userB, userC)
-│   └── register.spec.ts              # Test: Register flow ครบขั้นตอน (userD)
+│   ├── verify-your-identity.spec.ts  # Test: KYC ทุก flow (userKycSuccess, userNotFound, userKycWaiting)
+│   └── register.spec.ts              # Test: Register flow ครบขั้นตอน (userRegister)
 ├── utils/
 │   ├── users.json            # ข้อมูล user สำหรับ test (ถูก .gitignore)
 │   ├── data.json             # ข้อมูล test เช่น OTP, PIN, ข้อมูลส่วนตัว, ที่อยู่
@@ -85,16 +85,16 @@ BASE_URL=https://your-app-url.com
 
 ```json
 {
-  "userD": { "phone": "random", "idcard": "random" }
+  "userRegister": { "phone": "random", "idcard": "random" }
 }
 ```
 
 | Key   | Flow              | คำอธิบาย                                       |
 |-------|-------------------|------------------------------------------------|
-| userA | KYC Success       | ผ่านการยืนยันตัวตนสำเร็จ                       |
-| userB | User Not Found    | ไม่พบข้อมูลในระบบ                              |
-| userC | KYC Waiting       | อยู่ระหว่างรอตรวจสอบ                           |
-| userD | Register          | สมัครสมาชิกใหม่ — สุ่มเบอร์/เลขบัตรทุก run    |
+| userKycSuccess | KYC Success       | ผ่านการยืนยันตัวตนสำเร็จ                       |
+| userNotFound | User Not Found    | ไม่พบข้อมูลในระบบ                              |
+| userKycWaiting | KYC Waiting       | อยู่ระหว่างรอตรวจสอบ                           |
+| userRegister | Register          | สมัครสมาชิกใหม่ — สุ่มเบอร์/เลขบัตรทุก run    |
 
 ---
 
@@ -103,7 +103,7 @@ BASE_URL=https://your-app-url.com
 `utils/data.json` เก็บข้อมูลที่ใช้ใน test แบ่งเป็น:
 
 - `common` — ข้อมูลกลาง เช่น OTP
-- `userD` — ข้อมูลเฉพาะ Register flow: ข้อมูลส่วนตัว, ที่อยู่, PIN, path ไฟล์รูปภาพ
+- `userRegister` — ข้อมูลเฉพาะ Register flow: ข้อมูลส่วนตัว, ที่อยู่, PIN, path ไฟล์รูปภาพ
 
 ---
 
@@ -162,15 +162,15 @@ npx playwright show-report
 
 | # | Test | User | ผลลัพธ์ที่คาดหวัง |
 |---|------|------|-------------------|
-| 1 | KYC → success status | userA | แสดง "สมัคร BeWallet สำเร็จ" → กลับหน้าแรก |
-| 2 | KYC → user not found | userB | แสดง "ไม่สามารถทำรายการได้" |
-| 3 | KYC → waiting status | userC | แสดง "กำลังตรวจสอบการยืนยันตัวตน" → กลับหน้าแรก |
+| 1 | KYC → success status | userKycSuccess | แสดง "สมัคร BeWallet สำเร็จ" → กลับหน้าแรก |
+| 2 | KYC → user not found | userNotFound | แสดง "ไม่สามารถทำรายการได้" |
+| 3 | KYC → waiting status | userKycWaiting | แสดง "กำลังตรวจสอบการยืนยันตัวตน" → กลับหน้าแรก |
 
 ### Register Flow — `test/register.spec.ts`
 
 | # | Test | User | ขั้นตอน |
 |---|------|------|---------|
-| 1 | Register → waiting status | userD | Login → OTP → Consent → ถ่าย/อัพโหลดรูป → ข้อมูลส่วนตัว → ที่อยู่ → ตั้ง PIN → ยืนยัน PIN → แสดง "กำลังตรวจสอบการยืนยันตัวตน" |
+| 1 | Register → waiting status | userRegister | Login → OTP → Consent → ถ่าย/อัพโหลดรูป → ข้อมูลส่วนตัว → ที่อยู่ → ตั้ง PIN → ยืนยัน PIN → แสดง "กำลังตรวจสอบการยืนยันตัวตน" |
 
 ---
 
@@ -200,7 +200,7 @@ Dashboard แสดง:
 Test แต่ละตัวกำหนด user ผ่าน `@user <key>` ในชื่อ test:
 
 ```typescript
-test('@user userD Register flow', async ({ page, user }) => {
+test('@user userRegister Register flow', async ({ page, user }) => {
   // user.phone และ user.idcard ถูก inject อัตโนมัติ
   // หากค่าใน users.json เป็น "random" จะสุ่มค่าที่ถูกต้องให้อัตโนมัติ
 });

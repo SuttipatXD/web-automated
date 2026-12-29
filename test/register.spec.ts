@@ -11,8 +11,8 @@ import { PinPage } from "../pages/pin.page";
 import { ResultPage } from "../pages/result.page";
 import rawData from "../utils/data.json";
 
-const { addressData, files } = rawData.userD;
-const personalInfo = { ...rawData.userD.personalInfo, lastName: "ณ กรุงเทพ" };
+const { addressData, files } = rawData.userRegister;
+const personalInfo = { ...rawData.userRegister.personalInfo, lastName: "ณ กรุงเทพ" };
 const { otp: otpCode, pin: pinCode } = rawData.common;
 
 async function setupRegisterFull(
@@ -34,7 +34,7 @@ async function setupRegisterFull(
   };
 }
 
-test("@user userD Register → waiting status", async ({ page, user }) => {
+test("@user userRegister Register → waiting status", async ({ page, user }) => {
   const { otp, consent, kycPhoto, personalInfoPage, address, pin, result } =
   await setupRegisterFull(page, user);
 

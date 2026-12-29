@@ -28,8 +28,8 @@ web-automated/
 │   ├── pin.page.ts           # Set + confirm PIN
 │   └── result.page.ts        # Final result: success / waiting / not-found
 ├── test/
-│   ├── register.spec.ts      # 1 test: userD — full registration → waiting status
-│   └── verify-your-identity.spec.ts  # 4 tests: userA/B/C/E — KYC flows
+│   ├── register.spec.ts      # 1 test: userRegister — full registration → waiting status
+│   └── verify-your-identity.spec.ts  # 4 tests: userKycSuccess/B/C/E — KYC flows
 ├── utils/
 │   ├── users.json            # User credentials (gitignored — inject via CI secret)
 │   ├── data.json             # Test data: OTP=123456, PIN=131313, personalInfo, addressData, file paths
@@ -61,18 +61,18 @@ web-automated/
 
 | Test | User | Flow | Expected Result |
 |---|---|---|---|
-| KYC | userA | Login → OTP | success status |
-| KYC | userB | Login (no OTP) | not found status |
-| KYC | userC | Login → OTP | waiting status |
-| KYC | userE | Login → OTP → Consent → VerifyIdentity → Photo → PersonalInfo → Address | waiting status |
-| Register | userD | Login → OTP → Consent → PersonalInfo → Photo → Address → PIN | waiting status |
+| KYC | userKycSuccess | Login → OTP | success status |
+| KYC | userNotFound | Login (no OTP) | not found status |
+| KYC | userKycWaiting | Login → OTP | waiting status |
+| KYC | userKycVerify | Login → OTP → Consent → VerifyIdentity → Photo → PersonalInfo → Address | waiting status |
+| Register | userRegister | Login → OTP → Consent → PersonalInfo → Photo → Address → PIN | waiting status |
 
 ## User Fixture Convention
 
 Tests select their user via `@user <key>` in the test title:
 
 ```ts
-test("@user userD Register → waiting status", async ({ page, user }) => { ... })
+test("@user userRegister Register → waiting status", async ({ page, user }) => { ... })
 ```
 
 `user.phone` / `user.idcard` are injected automatically from `utils/users.json`.

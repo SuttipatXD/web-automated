@@ -9,6 +9,11 @@ export class BindAccountPage {
   readonly otherImgLink: Locator;
   readonly bindAccountHeader: Locator;
   readonly backButton: Locator;
+  readonly addAccountLink: Locator;
+  readonly baacButton: Locator;
+  readonly accountNoInput: Locator;
+  readonly confirmButton: Locator;
+  readonly retryButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +23,11 @@ export class BindAccountPage {
     this.otherImgLink = page.getByRole("link", { name: "OTHER-Img" });
     this.bindAccountHeader = page.getByText("ผูกบัญชีเติมเงิน BeWallet");
     this.backButton = page.getByRole("img", { name: "Back" });
+    this.addAccountLink = page.getByRole("link", { name: "เพิ่มบัญชีธนาคาร" });
+    this.baacButton = page.getByRole("button", { name: "ธ.ก.ส." });
+    this.accountNoInput = page.getByRole("textbox", { name: "เลขบัญชี" });
+    this.confirmButton = page.getByRole("button", { name: "ยืนยัน" });
+    this.retryButton = page.getByRole("button", { name: "ลองใหม่" });
   }
 
   async openBindAccountPage() {
@@ -54,5 +64,29 @@ export class BindAccountPage {
   async verifyOtherImgBanks() {
     await expect(this.page.getByRole("button", { name: "ธ.ก.ส." })).toBeVisible();
     await expect(this.page.getByRole("button", { name: "กรุงไทย" })).toBeVisible();
+  }
+
+  async selectBaac() {
+    // ผู้ใช้ที่มีบัญชีผูกไว้แล้วจะเห็นรายการบัญชีก่อน ต้องกด "เพิ่มบัญชีธนาคาร"
+    await expect(this.addAccountLink.or(this.baacButton)).toBeVisible();
+    if (await this.addAccountLink.isVisible()) {
+      await this.addAccountLink.click();
+    }
+    await this.baacButton.click();
+  }
+
+  async submitAccountNo(accountNo: string) {
+    await this.accountNoInput.pressSequentially(accountNo, { delay: 50 });
+    await expect(this.confirmButton).toBeEnabled();
+    await this.confirmButton.click();
+  }
+
+  async verifyBindFailed(message: string) {
+    await expect(this.page.getByText(message)).toBeVisible();
+    await expect(this.retryButton).toBeVisible();
+  }
+
+  async verifyBindSuccess(message: string) {
+    await expect(this.page.getByText(message)).toBeVisible();
   }
 }
